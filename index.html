@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#35101e" id="theme">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o7HYsrTSBPcz+QZpnZxp/0oPbp5/KDxKk2CtqnMppFg=' blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Db+sqHeQ5W3b8nXcUW7DcMa4MWm768k5DhMwbfE4DmA=' blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Только для тебя</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23411022'/%3E%3Cpath d='M32 54C-12 20 17 2 32 22C49 1 77 22 32 54' fill='%23ff9bba'/%3E%3C/svg%3E">
 <!--
@@ -130,15 +130,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .eyebrow:before{content:"";width:32px;height:1px;background:currentColor;opacity:.65}
 #gate h1{margin:.19em 0 .45em;font:600 clamp(74px,7.6vw,112px)/.93 Cormorant,Georgia,serif;letter-spacing:-.048em;text-wrap:balance}
 #gate h1 em{display:block;font:italic .78em/1.1 Georgia,"Times New Roman",serif;color:var(--pink);letter-spacing:-.064em;white-space:nowrap}
-#gate form{width:100%;max-width:360px;display:grid;gap:12px;position:relative}
+#gate form{width:100%;max-width:360px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;position:relative}
 #gate button,#gate input{color:inherit;font:inherit;appearance:none;-webkit-appearance:none;outline-offset:4px;background:none;border:0;padding:0;touch-action:manipulation}
 #gate button{cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 155ms var(--out),opacity 150ms;-webkit-tap-highlight-color:transparent}
 #gate button:disabled{opacity:.8;cursor:progress}
 #gate button:active{transform:scale(.97);transition-duration:100ms}
 #gate .field,#gate .send{display:flex;align-items:center;border-radius:50px;height:56px}
-#gate .field{background:#ffeee40a;border:1px solid #ffe3d76b;transition:border-color 150ms}
+#gate .field{min-width:0;background:#ffeee40a;border:1px solid #ffe3d76b;transition:border-color 150ms}
 #gate .field:focus-within{border-color:var(--pink)}
-#gate #pass{flex:1;min-width:0;height:100%;padding-left:22px;outline:none;border-radius:40px 0 0 40px;font-size:16px}
+#gate #pass{flex:1;min-width:0;width:0;height:100%;padding-left:22px;outline:none;border-radius:40px 0 0 40px;font-size:16px}
 #gate #pass::placeholder{opacity:1;color:#f5d8d1cc}
 #gate #eye{height:100%;width:53px;padding-right:6px;color:#ffdddc}
 #eye[aria-pressed=false] .slash{display:none}
@@ -241,7 +241,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <h1>Только <em>для тебя</em></h1>
    <form id="open" autocomplete="off">
     <div class="field">
-     <input id="pass" type="password" aria-label="Пароль" placeholder="Пароль" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" maxlength="96" required aria-describedby="feedback">
+     <input id="pass" type="password" inputmode="numeric" aria-label="Пароль из шести цифр" placeholder="Пароль из 6 цифр" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" maxlength="12" required aria-describedby="feedback">
      <button id="eye" type="button" aria-label="Показать пароль" aria-pressed="false">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.25"/><path class="slash" d="M4 4 20 20"/></svg>
      </button>
@@ -255,12 +255,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 <script>(()=>{
 'use strict';
-const cfg={"salt":"MOb0xsc3dY2bCEG6L+y5hg==","wrapped":"KaIxg4Q5ucNZ7lDG7x8hIMBIoLYNA9iGZv4b7jWjAm4CwiEG0s3aBYvurZ/7oDJXuNUhvUIx2hiXmpeE","rounds":600000,"album":"aa8a40eb0bea567083915dc359e9953bae73547e4cf0a297d05d1932b717d3f1"};
+const cfg={"salt":"4Fhe8kM9Rq8j/iulTYsqsw==","wrapped":"fZd9KgCot8pVoA+4DukWz8iyP5nKX4sugVKRolfD3xdo5SH+SB/0ef8E29asSpNETpBcD5/rHnskNsLH","rounds":600000,"album":"a961e9dea291b20b9092e8dec30be5253a7eaaa59ab51aa2b2ce9c94365956fa"};
 const find=q=>document.querySelector(q);
 const gate=find('#gate'),form=find('#open'),pass=find('#pass'),eye=find('#eye'),button=find('.send'),feedback=find('#feedback');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const text=new TextEncoder(),bytes=b64=>Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-const wrong='Пароль не подошёл. Проверь, все ли буквы и цифры на месте.';
+const wrong='Не получилось открыть. Проверь шесть цифр и полную ссылку.';
+const fragment=location.hash.slice(1);
+window.addEventListener('hashchange',()=>location.reload());
 const busy=value=>{
  form.setAttribute('aria-busy',String(value));pass.readOnly=eye.disabled=button.disabled=value;
  button.querySelector('span').textContent=value?'Открываю…':'Открыть письмо';
@@ -284,11 +286,16 @@ if(!window.isSecureContext||!crypto.subtle||window.self!==window.top){
  message('Открой ссылку в отдельном окне Safari или Chrome по HTTPS.');
  return;
 }
+if(!/^[a-f0-9]{32}$/.test(fragment)){
+ pass.disabled=eye.disabled=true;
+ message('Нужна полная ссылка из сообщения, вместе с частью после #.');
+ return;
+}
 const decrypt=(key,packed,label)=>crypto.subtle.decrypt({
  name:'AES-GCM',iv:packed.subarray(0,12),additionalData:text.encode('folio/1/'+label),tagLength:128
 },key,packed.subarray(12));
 async function unlock(value){
- const base=await crypto.subtle.importKey('raw',text.encode(value),'PBKDF2',false,['deriveKey']);
+ const base=await crypto.subtle.importKey('raw',text.encode(fragment+'/'+value),'PBKDF2',false,['deriveKey']);
  const kek=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(cfg.salt),iterations:cfg.rounds},base,{name:'AES-GCM',length:256},false,['decrypt']);
  const raw=await decrypt(kek,bytes(cfg.wrapped),'key');
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
@@ -334,7 +341,7 @@ function images(key,files){
    load(true);
   },
   warm(id){if(!navigator.connection?.saveData)request(id).catch(()=>{})},
-  lock(){document.body.replaceChildren();location.replace(location.pathname)}
+  lock(){document.body.replaceChildren();location.reload()}
  };
 }
 function start(payload,key){
@@ -358,8 +365,8 @@ function start(payload,key){
 busy(false);
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(button.disabled)return;
- const entered=pass.value.replace(/[\s\u200B-\u200D\uFEFF\u2010-\u2015-]/g,'').toUpperCase();
- if(!entered){message('Введи пароль из сообщения.');pass.focus();return}
+ const entered=pass.value.replace(/\s/g,'');
+ if(!/^\d{6}$/.test(entered)){message('Введи шесть цифр.');pass.focus();pass.select();return}
  gate.classList.add('attempted');busy(true);message('');visibility(false);
  let key;
  try{key=await unlock(entered)}
